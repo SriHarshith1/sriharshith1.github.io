@@ -1,19 +1,7 @@
 /* sriharshith1.github.io — shared styles
-   Palette from the Tappy pixel icon. Colour means a role:
+   Palette from the Tappy icon. Colour means a role:
    lilac = a model answers, white = code does it, coral/peach = Tappy asks you, green = no model / done. */
 
-@font-face {
-  font-family: "Pixelify Sans";
-  src: url("/fonts/pixelify-sans-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pixelify Sans";
-  src: url("/fonts/pixelify-sans-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   src: url("/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
@@ -50,14 +38,14 @@
   --mint: #d6f1e2;
   --white: #ffffff;
 
-  --pixel: "Pixelify Sans", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --display: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --measure: 40rem;
   --frame: 71.25rem; /* 1140px */
   --gutter: clamp(1.125rem, 4vw, 2rem);
-  --n: 6px; /* pixel notch */
+  --r: 12px; /* corner radius */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -94,7 +82,7 @@ a:hover { text-decoration-color: var(--violet); color: var(--violet); }
 .frame { max-width: var(--frame); margin: 0 auto; padding: 0 var(--gutter); }
 .measure { max-width: var(--measure); }
 
-h1, h2 { font-family: var(--pixel); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: 0.005em; }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
 h1, h2, .feature h3, .status h3, .flow-figure figcaption { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
 h2 { font-size: 1.75rem; font-weight: 600; margin: 3.5rem 0 1rem; }
 h3 { font-size: 1.125rem; line-height: 1.35; margin: 0 0 0.25rem; font-weight: 700; }
@@ -103,19 +91,11 @@ p { margin: 0 0 1rem; }
 .small { font-size: 1rem; }
 code { font-family: var(--mono); font-size: 0.9em; background: var(--lilac); padding: 0.05em 0.3em; white-space: nowrap; }
 
-/* Pixel shapes: notched corners like the icon's pixel art */
-.notched {
-  clip-path: polygon(
-    var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n),
-    100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%,
-    var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n));
-}
-.pixel-border { background: var(--ink); padding: 2px; }
+/* Rounded shapes */
+.rounded { border-radius: var(--r); overflow: hidden; }
+.framed { border: 2px solid var(--ink); }
 
-/* Button: corners painted in the surface colour so the focus ring is not clipped */
 .btn {
-  --under: var(--paper);
-  --c: 4px;
   display: inline-block;
   padding: 0.6rem 1rem 0.65rem;
   font-weight: 700;
@@ -123,22 +103,10 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--lilac); pad
   line-height: 1.2;
   color: var(--white);
   text-decoration: none;
-  background:
-    linear-gradient(var(--under) 0 0) top left / var(--c) var(--c) no-repeat,
-    linear-gradient(var(--under) 0 0) top right / var(--c) var(--c) no-repeat,
-    linear-gradient(var(--under) 0 0) bottom left / var(--c) var(--c) no-repeat,
-    linear-gradient(var(--under) 0 0) bottom right / var(--c) var(--c) no-repeat,
-    var(--ink);
+  background: var(--ink);
+  border-radius: 8px;
 }
-.btn:hover {
-  color: var(--white);
-  background:
-    linear-gradient(var(--under) 0 0) top left / var(--c) var(--c) no-repeat,
-    linear-gradient(var(--under) 0 0) top right / var(--c) var(--c) no-repeat,
-    linear-gradient(var(--under) 0 0) bottom left / var(--c) var(--c) no-repeat,
-    linear-gradient(var(--under) 0 0) bottom right / var(--c) var(--c) no-repeat,
-    var(--violet);
-}
+.btn:hover { color: var(--white); background: var(--violet); }
 
 .site-footer {
   margin-top: 5rem;
@@ -165,11 +133,10 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--lilac); pad
 .feature { margin-top: 1.25rem; max-width: 48rem; }
 .feature-inner { background: var(--lilac); padding: 1.5rem 1.5rem 1.6rem; display: grid; grid-template-columns: auto 1fr; gap: 0 1.25rem; }
 .feature-inner img { width: 72px; height: 72px; image-rendering: pixelated; grid-row: span 3; }
-.feature h3 { font-family: var(--pixel); font-weight: 700; font-size: 1.75rem; line-height: 1.1; margin-bottom: 0.5rem; }
+.feature h3 { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1.1; margin-bottom: 0.5rem; }
 .feature h3 a { text-decoration: none; }
 .feature p { margin-bottom: 0.75rem; }
 .feature .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0.5rem 0 0; }
-.feature .btn { --under: var(--lilac); }
 
 .projects { list-style: none; margin: 0.5rem 0 0; padding: 0; max-width: 48rem; }
 .projects li { padding: 1.4rem 0 1.3rem; border-bottom: 2px solid var(--line); }
@@ -193,7 +160,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--lilac); pad
 .hero-icon img { width: 108px; height: 108px; image-rendering: pixelated; background: var(--lilac); }
 .hero h1 { font-size: clamp(3.25rem, 9vw, 5.25rem); line-height: 0.9; margin: -0.1em 0 1rem; }
 .hero .lede { max-width: 36rem; }
-.hero .btn { --under: var(--lilac); margin-top: 0.5rem; }
+.hero .btn { margin-top: 0.5rem; }
 .hero .stack { font-size: 1rem; color: var(--muted); margin: 0.9rem 0 0; }
 
 .menu {
@@ -221,7 +188,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--lilac); pad
 .sw.code { background: var(--white); }
 .sw.ask { background: var(--peach); }
 .sw.free { background: var(--mint); }
-.flow-figure figcaption { font-family: var(--pixel); font-weight: 600; font-size: 1.3125rem; margin: 0 0 0.5rem; }
+.flow-figure figcaption { font-family: var(--display); font-weight: 700; font-size: 1.3125rem; margin: 0 0 0.5rem; }
 
 svg.flow { width: 100%; height: auto; font-family: var(--sans); }
 svg.flow text { fill: var(--ink); }
@@ -258,7 +225,7 @@ th { font-weight: 700; color: var(--muted); }
 td:first-child { font-weight: 700; white-space: nowrap; }
 
 .status { display: grid; gap: 2.25rem; max-width: 56rem; margin-top: 1.5rem; }
-.status h3 { font-family: var(--pixel); font-weight: 600; font-size: 1.3125rem; margin-bottom: 0.5rem; }
+.status h3 { font-family: var(--display); font-weight: 700; font-size: 1.3125rem; margin-bottom: 0.5rem; }
 .checks { list-style: none; padding: 0; margin: 0; font-size: 1rem; }
 .checks li { position: relative; padding-left: 1.85rem; margin-bottom: 0.6rem; }
 .checks li::before {
