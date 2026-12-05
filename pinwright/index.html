@@ -243,7 +243,7 @@
       <div><h3>The model never picks a pin</h3><p>It only fills a spec of catalog parts. Every electrical choice comes from code, so a design cannot use a pin the chip does not have.</p></div>
       <div><h3>Three sources must agree</h3><p>The board eval traces the netlist pad to pad, reads the firmware as text and drives the simulator. If any two disagree, the board fails.</p></div>
       <div><h3>The checker is tested too</h3><p>Mutation tests plant bugs (a swapped wire, a reversed diode, a duplicate key) and the eval must catch every one.</p></div>
-      <div><h3>The chat is scored</h3><p>In 20 eval cases a second model plays the person. The spec is scored field by field, and repeated questions are counted.</p></div>
+      <div><h3>The chat is scored</h3><p>In 20 eval cases a second model plays the person. The spec is scored field by field. Sonnet gets 14 of 20 specs exact, and the offline parser gets 2 of 20.</p></div>
     </div>
     <p class="note">The first board eval run found a real bug: the simulator showed analog multiplexer signal pins as select pins. I fixed it. The latest run checked 3,109 boards with 0 findings.</p>
   </section>
@@ -266,6 +266,55 @@
     <p><strong>The inputs:</strong> 2,030 specs. That is the 20 chat-eval devices, 10 offline templates and 2,000 random specs from a seeded generator. A random spec mixes up to 64 buttons, up to 3 other part types (1 to 4 of each), an optional LED strip, USB or battery power, and Wi-Fi, Bluetooth or no radio.</p>
     <p><strong>The result:</strong> the 2,030 specs gave 3,109 boards, because one spec can give more than one variant. All 3,109 boards had 0 findings. For 60 specs, no supported microcontroller had enough pins, so the solver reported that and made no board.</p>
     <p><strong>Why trust the checker:</strong> mutation tests take a good board, add one bug (a swapped wire, a reversed diode, a duplicate key code) and confirm that the eval reports it.</p>
+  </section>
+
+  <section>
+    <h2>What the chat eval checks</h2>
+    <p>The chat eval tests the agent, the one part that uses a model. Each <em>test case</em> has three things: the opening line a person types, a hidden <em>persona</em> (the facts that person knows), and the <em>expected spec</em>. A second model plays the person, the <em>simulated user</em>. It answers only what the agent asks, and it taps an answer chip when one fits.</p>
+    <p>When the agent returns a spec, the eval scores it field by field: each part count, extra parts, power, wireless, USB HID, SOCD and parts the catalog cannot build. The <em>field score</em> is the share of fields that are correct. A case <em>passes</em> only when every field is correct. Then the solver must make a board from the spec. The offline parser is the <em>baseline</em>: it reads only the opening line and asks nothing.</p>
+
+    <h3>An example that passes: <code>plant-waterer</code></h3>
+    <p>Hidden persona: 1 pot with one soil probe, a relay that switches a small pump, USB power, no wireless, no screen and no LEDs. This is the transcript from the Haiku run:</p>
+    <div class="transcript">
+      <p class="you"><b>Person</b>self watering plant pot</p>
+      <p><b>Agent</b>How many soil moisture probes should the pot use?</p>
+      <p class="you"><b>Person</b>1 probe</p>
+      <p><b>Agent</b>Should the pot run from USB power or a rechargeable LiPo battery?</p>
+      <p class="you"><b>Person</b>USB power</p>
+      <p><b>Agent</b>Should the pot connect wirelessly so it can send alerts or be monitored?</p>
+      <p class="you"><b>Person</b>No wireless</p>
+      <p><b>Agent</b>Should the pot have a status indicator, such as a status LED or a small OLED screen showing moisture level?</p>
+      <p class="you"><b>Person</b>Neither</p>
+      <p><b>Agent</b>What should do the watering? A self-watering pot needs an actuator to release water.</p>
+      <p class="you"><b>Person</b>Water pump switched by relay</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Expected</th><th scope="col">Agent (after 5 questions)</th><th scope="col">Offline parser</th></tr></thead>
+      <tbody>
+        <tr><td>Soil probes</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Relay</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Extra parts</td><td>none</td><td>none</td><td>a potentiometer (miss)</td></tr>
+        <tr><td>Power, wireless, USB HID, SOCD</td><td>USB, none, no, none</td><td>USB, none, no, none</td><td>USB, none, no, none</td></tr>
+        <tr><td><strong>Field score</strong></td><td></td><td><strong>100%, pass</strong></td><td><strong>86%, fail</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>An example that fails: <code>plant-monitor</code></h3>
+    <p>The person types "plant monitor that tells my phone when the soil is dry". The hidden persona has 3 pots. Both models asked only about power and a status light, never how many pots. Both then assumed 1 soil probe, so the case fails with a field score of 83%. The next fix is to make the agent ask for counts that the person did not give.</p>
+
+    <h3>Results: 20 cases, 5 December 2026</h3>
+    <table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Claude Sonnet 5.5</th><th scope="col">Claude Haiku 5.5</th><th scope="col">Offline parser</th></tr></thead>
+      <tbody>
+        <tr><td>Specs exact (pass)</td><td>14 of 20 (70%)</td><td>13 of 20 (65%)</td><td>2 of 20 (10%)</td></tr>
+        <tr><td>Field score</td><td>95%</td><td>95%</td><td>71%</td></tr>
+        <tr><td>Questions per case</td><td>2.4</td><td>4.0</td><td>0</td></tr>
+        <tr><td>Repeated questions</td><td>2</td><td>2</td><td>–</td></tr>
+        <tr><td>Specs that gave a board</td><td>20 of 20</td><td>20 of 20</td><td>–</td></tr>
+        <tr><td>Seconds per case</td><td>20.6</td><td>34.8</td><td>–</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Claude Haiku 5.5 plays the person in both runs. Both models missed the same 4 cases: the 3-pot plant monitor, the SOCD rule on a hitbox (they chose neutral, the case wants last-input-wins), the knob on the desk lamp, and the parts of a vague door beeper. In 3 cases (the LED desk lamp, the servo camera mount and the parking sensor), the solver also gave a current warning: the worst-case draw is more than USB gives. That warning is correct, and the page shows it to the person.</p>
   </section>
 
   <section>
@@ -293,6 +342,7 @@
           <li>Chat with answer chips, edits like “add an OLED”, and an offline fallback</li>
           <li>Board variants with KiCad files, firmware, a Wokwi file and the simulator</li>
           <li>Chat evals and board evals, with mutation tests</li>
+          <li>The full chat eval on Claude Sonnet and Haiku (20 cases each)</li>
         </ul>
       </div>
       <div>
@@ -300,7 +350,8 @@
         <ul class="checks">
           <li>Open the generated PCB in KiCad and route a board</li>
           <li>Compile the firmware and run it on a real chip</li>
-          <li>Run the full chat eval on more models</li>
+          <li>Make the agent ask for counts the person did not give</li>
+          <li>Run the chat eval on non-Claude providers (OpenAI, Gemini, Ollama)</li>
           <li>Run the real firmware in the page (an RP2040 emulator)</li>
         </ul>
       </div>
