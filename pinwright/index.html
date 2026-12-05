@@ -288,7 +288,7 @@
       <p><b>Agent</b>What should do the watering? A self-watering pot needs an actuator to release water.</p>
       <p class="you"><b>Person</b>Water pump switched by relay</p>
     </div>
-    <table>
+    <div class="table-scroll"><table>
       <thead><tr><th scope="col">Field</th><th scope="col">Expected</th><th scope="col">Agent (after 5 questions)</th><th scope="col">Offline parser</th></tr></thead>
       <tbody>
         <tr><td>Soil probes</td><td>1</td><td>1</td><td>1</td></tr>
@@ -297,13 +297,13 @@
         <tr><td>Power, wireless, USB HID, SOCD</td><td>USB, none, no, none</td><td>USB, none, no, none</td><td>USB, none, no, none</td></tr>
         <tr><td><strong>Field score</strong></td><td></td><td><strong>100%, pass</strong></td><td><strong>86%, fail</strong></td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h3>An example that fails: <code>plant-monitor</code></h3>
     <p>The person types "plant monitor that tells my phone when the soil is dry". The hidden persona has 3 pots. Both models asked only about power and a status light, never how many pots. Both then assumed 1 soil probe, so the case fails with a field score of 83%. The next fix is to make the agent ask for counts that the person did not give.</p>
 
     <h3>Results: 20 cases, 5 December 2026</h3>
-    <table>
+    <div class="table-scroll"><table>
       <thead><tr><th scope="col">Metric</th><th scope="col">Claude Sonnet 5.5</th><th scope="col">Claude Haiku 5.5</th><th scope="col">Offline parser</th></tr></thead>
       <tbody>
         <tr><td>Specs exact (pass)</td><td>14 of 20 (70%)</td><td>13 of 20 (65%)</td><td>2 of 20 (10%)</td></tr>
@@ -313,7 +313,7 @@
         <tr><td>Specs that gave a board</td><td>20 of 20</td><td>20 of 20</td><td>–</td></tr>
         <tr><td>Seconds per case</td><td>20.6</td><td>34.8</td><td>–</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="note">Claude Haiku 5.5 plays the person in both runs. Both models missed the same 4 cases: the 3-pot plant monitor, the SOCD rule on a hitbox (they chose neutral, the case wants last-input-wins), the knob on the desk lamp, and the parts of a vague door beeper. In 3 cases (the LED desk lamp, the servo camera mount and the parking sensor), the solver also gave a current warning: the worst-case draw is more than USB gives. That warning is correct, and the page shows it to the person.</p>
   </section>
 
