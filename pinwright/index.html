@@ -219,7 +219,7 @@
 <text x="840" y="1468.3" font-size="14" text-anchor="middle"><tspan class="b">Board evals (no model)</tspan></text>
 <text x="840" y="1487.4" font-size="14" text-anchor="middle">Netlist traced pad to pad + firmware text + simulator</text>
 <text x="840" y="1506.4" font-size="14" text-anchor="middle">stimulus per part type: all three must agree</text>
-<text x="840" y="1525.5" font-size="14" text-anchor="middle">Mutation tests plant bugs · 3121 random boards clean</text>
+<text x="840" y="1525.5" font-size="14" text-anchor="middle">Mutation tests plant bugs · 3,109 boards, 0 findings</text>
 </svg>
       </div>
     </figure>
@@ -243,7 +243,27 @@
       <div><h3>The checker is tested too</h3><p>Mutation tests plant bugs (a swapped wire, a reversed diode, a duplicate key) and the eval must catch every one.</p></div>
       <div><h3>The chat is scored</h3><p>In 20 eval cases a second model plays the person. The spec is scored field by field, and repeated questions are counted.</p></div>
     </div>
-    <p class="note">The first board eval run found a real bug: the simulator showed analog multiplexer signal pins as select pins. I fixed it, and 3121 boards from 2000 random specs now pass.</p>
+    <p class="note">The first board eval run found a real bug: the simulator showed analog multiplexer signal pins as select pins. I fixed it. The latest run checked 3,109 boards with 0 findings.</p>
+  </section>
+
+  <section>
+    <h2>What the board eval checks</h2>
+    <p>The board eval is a deterministic test harness, with no model in it. It generates specs, runs each one through the solver and checks every design variant that comes out. A <em>finding</em> is one failed check. A board is clean when it has 0 findings.</p>
+    <p><strong>An example spec:</strong> a USB keyboard with 12 buttons, 2 potentiometers and an OLED display. The solver gives two variants: an RP2040 board (Best fit and Budget) and an ESP32-S3 board (Wireless). Each variant has 18 parts and 18 nets, and the eval checks both.</p>
+    <table class="eval-checks">
+      <thead><tr><th scope="col">Check</th><th scope="col">What it does</th><th scope="col">A finding it can report</th></tr></thead>
+      <tbody>
+        <tr><td>Wiring</td><td>Traces the netlist pad to pad, never by net name. Each signal in the pin map must reach its MCU pin, and that pin must support the job (ADC, I²C, SPI or GPIO).</td><td><code>POT1.OUT should reach GP26, but the copper reaches GP27</code></td></tr>
+        <tr><td>Key matrix</td><td>Each switch sits on its column. Each switch has its own diode, turned the correct way, to its row.</td><td><code>D3 is turned the wrong way (the switch must meet the anode)</code></td></tr>
+        <tr><td>Multiplexer</td><td>Each analog key reaches its mux channel. The mux signal pin reaches an ADC pin, and the select pins reach their GPIOs.</td><td><code>U2.SIG should reach GP28</code></td></tr>
+        <tr><td>Firmware</td><td>Reads the Arduino sketch as text. Every <code>#define</code> must name the same pin as the netlist, and every input must be read.</td><td><code>#define POT1_OUT 27 is GP27, the board uses GP26</code></td></tr>
+        <tr><td>SOCD</td><td>On fight-stick boards, the loop must resolve opposite directions with the rule in the spec.</td><td><code>the loop does not clean both direction pairs</code></td></tr>
+        <tr><td>Simulator</td><td>Applies a stimulus to each part: it presses each button, sweeps each potentiometer from 0 to max and toggles each output. The pin that changes must be the pin the copper reaches.</td><td><code>pressing SW4 moves GP5 in the simulator, the copper says GP4</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>The inputs:</strong> 2,030 specs. That is the 20 chat-eval devices, 10 offline templates and 2,000 random specs from a seeded generator. A random spec mixes up to 64 buttons, up to 3 other part types (1 to 4 of each), an optional LED strip, USB or battery power, and Wi-Fi, Bluetooth or no radio.</p>
+    <p><strong>The result:</strong> the 2,030 specs gave 3,109 boards, because one spec can give more than one variant. All 3,109 boards had 0 findings. For 60 specs, no supported microcontroller had enough pins, so the solver reported that and made no board.</p>
+    <p><strong>Why trust the checker:</strong> mutation tests take a good board, add one bug (a swapped wire, a reversed diode, a duplicate key code) and confirm that the eval reports it.</p>
   </section>
 
   <section>

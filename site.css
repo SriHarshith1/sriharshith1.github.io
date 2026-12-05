@@ -282,3 +282,14 @@ td:first-child { font-weight: 700; white-space: nowrap; }
   .menu { font-size: 0.78rem; }
   td:first-child { white-space: normal; }
 }
+
+/* Pinwright board-eval checks table */
+.eval-checks { margin-bottom: 1.5rem; }
+.eval-checks code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .eval-checks thead { display: none; }
+  .eval-checks tr, .eval-checks td { display: block; }
+  .eval-checks tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .eval-checks td { border: 0; padding: 0.15rem 0; }
+  .eval-checks td:first-child { font-weight: 700; }
+}
