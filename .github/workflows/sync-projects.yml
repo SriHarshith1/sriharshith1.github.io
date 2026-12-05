@@ -1,0 +1,52 @@
+# Pulls project files into the site (see projects.json and scripts/sync-projects.mjs).
+# Runs when a project repo sends a "project-updated" dispatch, by hand, and once a day as a fallback.
+name: Sync project pages
+
+on:
+  repository_dispatch:
+    types: [project-updated]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project name from projects.json (empty = all)"
+        required: false
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # Check out with the token, so the push below starts a Pages build.
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SITE_SYNC_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Copy files from the project repos
+        env:
+          SITE_SYNC_TOKEN: ${{ secrets.SITE_SYNC_TOKEN }}
+          PROJECT: ${{ github.event.client_payload.project || inputs.project }}
+        run: |
+          if [ -n "$PROJECT" ]; then node scripts/sync-projects.mjs --only "$PROJECT"; else node scripts/sync-projects.mjs; fi
+
+      - name: Commit and push
+        env:
+          PROJECT: ${{ github.event.client_payload.project || inputs.project }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Sync ${PROJECT:-all projects} from its repo"
+          git push

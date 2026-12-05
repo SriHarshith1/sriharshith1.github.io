@@ -53,6 +53,7 @@
         <li><span class="sw free"></span>Files you get</li>
       </ul>
       <div class="flow-scroll">
+<!-- sync:pinwright-flow -->
 <svg class="flow" viewBox="0 -6 1140 1566" role="img" aria-labelledby="t d">
 <title id="t">How Pinwright works, with its tech stack</title>
 <desc id="d">Flowchart. A device description goes to a Node server. The chat agent builds a prompt and calls a model through the LLM layer: the Claude Agent SDK or any OpenAI-compatible API, with a JSON schema. If no model answers, an offline parser makes the spec. Until the spec is complete, the agent asks questions with answer chips. The spec goes to a plain JavaScript solver that expands parts, picks microcontrollers, assigns pins, builds the netlist, places parts and runs checks, once per variant. Each variant gives KiCad 8 files, Arduino firmware, a Wokwi file and a bill of materials. The page shows a board view and a pin-level simulator. Chat and board evals check the system.</desc>
@@ -221,6 +222,7 @@
 <text x="840" y="1506.4" font-size="14" text-anchor="middle">stimulus per part type: all three must agree</text>
 <text x="840" y="1525.5" font-size="14" text-anchor="middle">Mutation tests plant bugs · 3,109 boards, 0 findings</text>
 </svg>
+<!-- /sync:pinwright-flow -->
       </div>
     </figure>
     <details class="words">

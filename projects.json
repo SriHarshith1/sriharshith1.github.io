@@ -1,0 +1,21 @@
+{
+  "projects": [
+    {
+      "name": "pinwright",
+      "repo": "SriHarshith1/pinwright",
+      "branch": "build-v1",
+      "copy": [
+        { "from": "docs/demo/index.html", "to": "pinwright/demo/index.html" }
+      ],
+      "inject": [
+        {
+          "from": "docs/architecture/index.html",
+          "start": "<svg class=\"flow\"",
+          "end": "</svg>",
+          "to": "pinwright/index.html",
+          "marker": "pinwright-flow"
+        }
+      ]
+    }
+  ]
+}
