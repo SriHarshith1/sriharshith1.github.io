@@ -6,6 +6,7 @@
 //   node scripts/sync-projects.mjs                         clone every project (SITE_SYNC_TOKEN for private repos)
 //   node scripts/sync-projects.mjs --only pinwright
 //   node scripts/sync-projects.mjs --src pinwright=../pinwright   use a local checkout instead of a clone
+// Normal use: scripts/install-hook.sh puts a post-commit hook in the project, which runs scripts/sync-local.sh.
 import { readFile, writeFile, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
