@@ -3,7 +3,7 @@
     {
       "name": "pinwright",
       "repo": "SriHarshith1/pinwright",
-      "branch": "build-v1",
+      "branch": "main",
       "copy": [
         { "from": "docs/demo/index.html", "to": "pinwright/demo/index.html" }
       ],
