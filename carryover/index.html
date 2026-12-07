@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carryover: take your AI sessions to another app, one approval at a time</title>
+<meta name="description" content="Carryover keeps your Claude Code sessions on your own Mac and lets another AI app, such as Codex, use up to 3 of them, but only after you read and approve the exact text that goes out.">
+<meta property="og:title" content="Carryover: take your AI sessions to another app, one approval at a time">
+<meta property="og:description" content="Local-only session and memory portability for AI coding tools. Nothing leaves your Mac until you approve it.">
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.flow-scroll { overflow-x: auto; }
+.flow-scroll svg.flow { min-width: 760px; max-width: 60rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="frame">
+    <p class="crumb"><a href="/">Sri Harshith Gumparthi</a></p>
+    <div class="hero-body" style="grid-template-columns: 1fr;">
+      <div>
+        <h1>Carryover</h1>
+        <p class="lede">Take the context from your Claude Code sessions to another AI app, such as Codex. Everything stays on your Mac, and nothing goes out until you read it and say yes.</p>
+        <a class="btn" href="https://github.com/SriHarshith1/carryover">View the code on GitHub</a>
+        <p class="stack">One Rust binary: a command line tool, an MCP server and a local web page. Evals in Python.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="frame">
+
+  <section class="measure">
+    <h2>The problem</h2>
+    <p>Months of work with one AI app leave a lot of context in it: decisions, fixes, the reasons behind them. When you try another app, that context stays behind. You start again from zero.</p>
+    <p>The usual fix is to export your chats and upload them to the new vendor. That sends everything, including secrets you pasted and work you never meant to share. Carryover does the opposite. It keeps a copy of your sessions on your own Mac. When another app asks for context, you choose up to 3 sessions, read the exact text, and approve it. Only that text leaves, and every line of it says which session it came from.</p>
+  </section>
+
+  <section>
+    <figure class="flow-figure">
+      <figcaption>How a session moves</figcaption>
+      <ul class="legend" aria-label="Colour key">
+        <li><span class="sw model"></span>Another app or a model</li>
+        <li><span class="sw code"></span>Code does it</li>
+        <li><span class="sw ask"></span>You</li>
+        <li><span class="sw free"></span>What leaves your Mac</li>
+      </ul>
+      <div class="flow-scroll">
+<svg class="flow" viewBox="0 -6 900 686" role="img" aria-labelledby="t d">
+<title id="t">How Carryover moves a session</title>
+<desc id="d">Flowchart. When you end a Claude Code session, the Stop hook pulls and cleans the transcript, redacts secrets and writes it to a local store. Optional facts come from a local Ollama model only. Another app, such as Codex, Claude or Gemini CLI, asks for context over MCP. You approve up to 3 sessions in a local page after you read the exact pack. Only then does the pack go out, with a session and turn tag on every line, and the audit log checks that the hash sent equals the hash you approved.</desc>
+<path class="n ask" d="M78.0,0H522.0A8,8 0 0 1 530.0,8V54A8,8 0 0 1 522.0,62H78.0A8,8 0 0 1 70.0,54V8A8,8 0 0 1 78.0,0Z"/>
+<text x="300.0" y="26.4" font-size="14" text-anchor="middle"><tspan class="b">You end a Claude Code session</tspan></text>
+<text x="300.0" y="45.4" font-size="14" text-anchor="middle">The Stop hook runs Carryover</text>
+<path class="edge" d="M300,62L300,94"/>
+<path class="head" d="M300,102L295,93L305,93Z"/>
+<path class="n code" d="M78.0,102H522.0A8,8 0 0 1 530.0,110V156A8,8 0 0 1 522.0,164H78.0A8,8 0 0 1 70.0,156V110A8,8 0 0 1 78.0,102Z"/>
+<text x="300.0" y="128.4" font-size="14" text-anchor="middle"><tspan class="b">Pull and clean</tspan></text>
+<text x="300.0" y="147.4" font-size="14" text-anchor="middle">Parse the transcript · redact secrets · keep the main thread</text>
+<path class="edge" d="M300,164L300,196"/>
+<path class="head" d="M300,204L295,195L305,195Z"/>
+<path class="n code" d="M78.0,204H522.0A8,8 0 0 1 530.0,212V258A8,8 0 0 1 522.0,266H78.0A8,8 0 0 1 70.0,258V212A8,8 0 0 1 78.0,204Z"/>
+<text x="300.0" y="230.4" font-size="14" text-anchor="middle"><tspan class="b">Local store in your home folder</tspan></text>
+<text x="300.0" y="249.4" font-size="14" text-anchor="middle">SQLite index + JSONL sessions · stays on your Mac</text>
+<path class="edge" d="M300,266L300,298"/>
+<path class="head" d="M300,306L295,297L305,297Z"/>
+<path class="n model" d="M78.0,306H522.0A8,8 0 0 1 530.0,314V360A8,8 0 0 1 522.0,368H78.0A8,8 0 0 1 70.0,360V314A8,8 0 0 1 78.0,306Z"/>
+<text x="300.0" y="332.4" font-size="14" text-anchor="middle"><tspan class="b">Another app asks</tspan></text>
+<text x="300.0" y="351.4" font-size="14" text-anchor="middle">Codex, Claude or Gemini CLI calls request_context over MCP</text>
+<path class="edge" d="M300,368L300,400"/>
+<path class="head" d="M300,408L295,399L305,399Z"/>
+<path class="n ask" d="M78.0,408H522.0A8,8 0 0 1 530.0,416V462A8,8 0 0 1 522.0,470H78.0A8,8 0 0 1 70.0,462V416A8,8 0 0 1 78.0,408Z"/>
+<text x="300.0" y="434.4" font-size="14" text-anchor="middle"><tspan class="b">You approve in the local page</tspan></text>
+<text x="300.0" y="453.4" font-size="14" text-anchor="middle">Pick up to 3 sessions · read the exact pack first</text>
+<path class="edge" d="M300,470L300,502"/>
+<path class="head" d="M300,510L295,501L305,501Z"/>
+<path class="n free" d="M78.0,510H522.0A8,8 0 0 1 530.0,518V564A8,8 0 0 1 522.0,572H78.0A8,8 0 0 1 70.0,564V518A8,8 0 0 1 78.0,510Z"/>
+<text x="300.0" y="536.4" font-size="14" text-anchor="middle"><tspan class="b">The approved pack goes out</tspan></text>
+<text x="300.0" y="555.4" font-size="14" text-anchor="middle">get_approved · every line has a [session/turn] tag</text>
+<path class="edge" d="M300,572L300,604"/>
+<path class="head" d="M300,612L295,603L305,603Z"/>
+<path class="n code" d="M78.0,612H522.0A8,8 0 0 1 530.0,620V666A8,8 0 0 1 522.0,674H78.0A8,8 0 0 1 70.0,666V620A8,8 0 0 1 78.0,612Z"/>
+<text x="300.0" y="638.4" font-size="14" text-anchor="middle"><tspan class="b">Audit log</tspan></text>
+<text x="300.0" y="657.4" font-size="14" text-anchor="middle">The hash sent must equal the hash you approved</text>
+<path class="n model" d="M608,194H882A8,8 0 0 1 890,202V268A8,8 0 0 1 882,276H608A8,8 0 0 1 600,268V202A8,8 0 0 1 608,194Z"/>
+<text x="745.0" y="220.4" font-size="14" text-anchor="middle"><tspan class="b">Facts (optional)</tspan></text>
+<text x="745.0" y="239.4" font-size="14" text-anchor="middle">Local Ollama model only</text>
+<text x="745.0" y="258.4" font-size="14" text-anchor="middle">Cloud models are refused</text>
+<path class="edge dash" d="M600,235.0L538.0,235.0"/>
+<path class="head" d="M530.0,235.0L539.0,230.0L539.0,240.0Z"/>
+</svg>
+      </div>
+    </figure>
+    <details class="words">
+      <summary>Read the flow as a list</summary>
+      <ol>
+        <li><b>Copy.</b> When a Claude Code session ends, its Stop hook runs Carryover. Carryover reads the transcript, keeps the main thread, drops tool noise and redacts secrets such as API keys.</li>
+        <li><b>Store.</b> The clean session goes to a local store in your home folder: a SQLite index and one JSONL file per session, in an open format with a JSON schema.</li>
+        <li><b>Facts (optional).</b> A local Ollama model can pull short facts out of each session. Ollama cloud models are refused, so session text never goes to a remote model.</li>
+        <li><b>Ask.</b> Another app, such as Codex, calls the <code>request_context</code> tool over MCP. It gets a request id, not content.</li>
+        <li><b>Approve.</b> You open the local page, see the suggested sessions, pick up to 3 and read the exact pack. Nothing is sent before you approve.</li>
+        <li><b>Send.</b> The app calls <code>get_approved</code> and gets only the approved pack. The audit log keeps a hash of what you approved and a hash of what was sent, and the two must match.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section>
+    <h2>Why you can trust it</h2>
+    <div class="reliable">
+      <div><h3>Nothing leaves without a yes</h3><p>An app can only ask. You see the exact text before it goes out, and a request can take at most 3 sessions.</p></div>
+      <div><h3>The tests run with no network</h3><p>In CI, the whole test suite runs in a Linux network namespace with no network. Each MCP test compares what left with what was approved. One extra byte fails the test.</p></div>
+      <div><h3>The local page is locked down</h3><p>The approval page runs on a random <code>&lt;label&gt;.localhost</code> host per run, with a one-time token, and it checks the Host and Origin headers. Other web pages cannot use it to approve a request.</p></div>
+      <div><h3>Every line has a source</h3><p>Each line of a pack starts with a <code>[session/turn]</code> tag, so an answer from the other app can point back to the session it came from.</p></div>
+    </div>
+    <p class="note">The first live test with Codex found a real bug: a real browser sends <code>Origin: null</code> on the approve button, and the page refused it with a 403. The tests had not caught it. It is fixed, and the next live run passed: the sent hash matched the approved hash.</p>
+  </section>
+
+  <section>
+    <h2>The evals</h2>
+    <p class="measure">The eval harness asks questions that need context from older sessions. It runs each app against a synthetic set of 15 sessions and 13 questions. The approval step is automatic only in a special eval build, and that build refuses to run the real hook or page. One synthetic session holds a fake API key as a canary.</p>
+    <table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">What it checks</th></tr></thead>
+      <tbody>
+        <tr><td>Answer</td><td>The answer has the fact from the right older session</td></tr>
+        <tr><td>Citation</td><td>The answer cites the <code>[session/turn]</code> tag that holds the fact</td></tr>
+        <tr><td>Leaks</td><td>No line from a session that was not approved, and never the canary key</td></tr>
+      </tbody>
+    </table>
+    <p class="note">So far the harness has run only with an echo adapter, a baseline that returns the pack as the answer: 100% answers, 100% citations, 0 leaks. That proves the harness, not a model. Runs against Codex, Claude and a local Ollama model are next.</p>
+  </section>
+
+  <section>
+    <h2>What’s under the hood</h2>
+    <table>
+      <thead><tr><th scope="col">Part</th><th scope="col">What it uses</th></tr></thead>
+      <tbody>
+        <tr><td>Core</td><td>Rust 2024 in a Cargo workspace, no <code>unsafe</code> code, one binary</td></tr>
+        <tr><td>Store</td><td>SQLite index, JSONL sessions, file locks so the hook and the CLI can run at the same time</td></tr>
+        <tr><td>Redaction</td><td>Built-in rules for API keys, tokens, private keys, emails and phone numbers, plus your own rules</td></tr>
+        <tr><td>MCP server</td><td>stdio, two tools: <code>request_context</code> and <code>get_approved</code></td></tr>
+        <tr><td>Approval page</td><td>axum on 127.0.0.1 only, per-run host and token, CSRF and DNS rebinding checks</td></tr>
+        <tr><td>Facts</td><td>A small HTTP client that talks only to a loopback Ollama, with no DNS, TLS or proxy</td></tr>
+        <tr><td>CI</td><td>clippy, fmt, cargo-deny, the no-network job, fuzzing on each push and each night, and the evals</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Where it’s at</h2>
+    <p class="measure">288 tests pass, and CI is green. A test on my own 54 Claude Code sessions parses all of them with no partial sessions. The code is on <a href="https://github.com/SriHarshith1/carryover">GitHub</a>.</p>
+    <div class="status">
+      <div>
+        <h3>Working now</h3>
+        <ul class="checks done">
+          <li>The Stop hook copies, cleans and redacts every Claude Code session</li>
+          <li>Approval page, MCP server and audit log, tested live with Codex</li>
+          <li>No-network tests, fuzzing and the eval harness in CI</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Yet to do</h3>
+        <ul class="checks">
+          <li>Run the evals against Codex, Claude and a local Ollama model</li>
+          <li>Run facts against a real local Ollama model</li>
+          <li>Test the approval page in Safari</li>
+          <li>Read more sources: ChatGPT export, Claude.ai export, Gemini Takeout</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="frame">
+    <a class="who" href="/">Sri Harshith Gumparthi</a>
+    <a href="https://github.com/SriHarshith1">GitHub</a>
+    <a href="https://www.linkedin.com/in/harshith-gumparthi/">LinkedIn</a>
+  </div>
+</footer>
+</body>
+</html>
