@@ -8,76 +8,105 @@
 <meta property="og:title" content="Sri Harshith Gumparthi, AI engineer">
 <meta property="og:description" content="I build evals for AI agents, and agents that have to prove they finished the job.">
 <meta property="og:type" content="website">
-<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f4f4ed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to projects</a>
 
-<header class="frame home-intro">
-  <h1 class="name">Sri Harshith<br>Gumparthi</h1>
-  <p class="lede">AI engineer in Bengaluru. I build evals for AI agents, and agents that have to prove they finished the job.</p>
-  <p class="links">
-    <a href="https://github.com/SriHarshith1">GitHub</a>
-    <a href="https://www.linkedin.com/in/harshith-gumparthi/">LinkedIn</a>
-  </p>
+<header class="top on-cream">
+  <div class="frame">
+    <div class="top-bar">
+      <p class="tag">AI engineer · Bengaluru</p>
+      <nav class="pills" aria-label="Profiles">
+        <a class="pill" href="https://github.com/SriHarshith1">GitHub</a>
+        <a class="pill" href="https://www.linkedin.com/in/harshith-gumparthi/">LinkedIn</a>
+      </nav>
+    </div>
+    <h1 class="name">Sri Harshith<br>Gumparthi</h1>
+  </div>
 </header>
 
-<main id="main" class="frame">
-  <h2>Projects</h2>
+<section class="statement on-olive" aria-labelledby="claim">
+  <div class="frame">
+    <p class="claim" id="claim">I build agents that have to <em>prove</em> they finished the job.</p>
+    <p class="claim-sub">And evals for the agents other people build.</p>
 
-  <article class="feature framed rounded">
-    <div class="feature-inner">
-      <img src="/tappy/icon.png" alt="" width="72" height="72">
-      <h3><a href="/tappy/">Tappy</a></h3>
-      <p>A voice agent for iPhone and Mac that checks its own work. A small model picks one step at a time from a short menu, every step is checked on screen, and anything risky waits for your yes.</p>
-      <p class="actions">
-        <a class="btn" href="/tappy/">See how Tappy works</a>
-        <a href="https://github.com/SriHarshith1/tappy">Code on GitHub</a>
-      </p>
+    <article class="lead-project on-cream">
+      <img src="/tappy/icon.png" alt="" width="96" height="96">
+      <div>
+        <h2 class="card-name"><a href="/tappy/">Tappy</a></h2>
+        <p>A voice agent for iPhone and Mac that checks its own work. A small model picks one step at a time from a short menu.</p>
+        <p class="check">Every step is checked on screen, and anything risky waits for your yes.</p>
+        <p class="actions">
+          <a class="btn" href="/tappy/">See how Tappy works</a>
+          <a href="https://github.com/SriHarshith1/tappy">Code on GitHub</a>
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<main id="main" class="work on-cream">
+  <div class="frame">
+    <div class="work-head">
+      <h2>After work</h2>
+      <p class="check key">How I know it works</p>
     </div>
-  </article>
 
-  <ul class="projects">
-    <li>
-      <h3><a href="/pinwright/">Pinwright</a></h3>
-      <p>Describe a microcontroller device in one sentence and get circuit boards you can press: a KiCad PCB, Arduino firmware and a pin-level simulator. A model only writes the spec. Code makes every electrical decision, and evals check that the netlist, firmware and simulator agree.</p>
-      <p class="built">Built with Node and the Claude Agent SDK. <a href="/pinwright/demo/">Demo</a> · <a href="https://github.com/SriHarshith1/pinwright">Code</a></p>
-    </li>
-    <li>
-      <h3><a href="/carryover/">Carryover</a></h3>
-      <p>Takes the context from your Claude Code sessions to another AI app, such as Codex, over MCP. Sessions stay on your Mac, secrets are redacted, and nothing goes out until you read the exact text and approve it. In CI, the tests run with no network and compare every sent byte with what was approved.</p>
-      <p class="built">Built with Rust and Python. <a href="/carryover/">How it works</a> · <a href="https://github.com/SriHarshith1/carryover">Code</a></p>
-    </li>
-    <li>
-      <h3><a href="/Agent-Memory-Benchmark/">Agent Memory Benchmark</a></h3>
-      <p>Compares mem0 and Graphiti with no-memory and full-history baselines on synthetic multi-session conversations, scored against an exact answer key.</p>
-      <p class="built">Built with Python.</p>
-    </li>
-    <li>
-      <h3><a href="/metashift/">Metashift</a></h3>
-      <p>Turns League of Legends patch notes into a meta shift report: every buff and nerf, its likely impact, and the ripple effects on other champions. Extraction is scored against hand labels (precision and recall 0.95).</p>
-      <p class="built">Built with Python, Ollama, React and Vite. <a href="https://github.com/SriHarshith1/metashift">Code</a></p>
-    </li>
-    <li>
-      <h3><a href="https://github.com/SriHarshith1/Multimodal-RAG">Multimodal RAG</a></h3>
-      <p>A local question-answering system over PDFs that contain text, images and tables.</p>
-      <p class="built">Built with LangChain, Ollama, ChromaDB and Qwen2.5-VL.</p>
-    </li>
-  </ul>
-
-  <h2>At work</h2>
-  <p class="measure">At Optum I build evals for AI agents with DeepEval and G-Eval, and the services around them with LangGraph and FastAPI. Tappy is where I try the same idea from the other side: an agent that has to pass its own eval before it says “done”.</p>
+    <ul class="cards">
+      <li class="card">
+        <h3 class="card-name"><a href="/pinwright/">Pinwright</a></h3>
+        <p class="stack">Node · Claude Agent SDK</p>
+        <p>Describe a microcontroller device in one sentence and get circuit boards you can press: a KiCad PCB, Arduino firmware and a pin-level simulator. A model only writes the spec. Code makes every electrical decision.</p>
+        <p class="check">Evals check that the netlist, firmware and simulator agree.</p>
+        <p class="go"><a href="/pinwright/">How it works</a> <a href="/pinwright/demo/">Demo</a> <a href="https://github.com/SriHarshith1/pinwright">Code</a></p>
+      </li>
+      <li class="card">
+        <h3 class="card-name"><a href="/carryover/">Carryover</a></h3>
+        <p class="stack">Rust · Python</p>
+        <p>Takes the context from your Claude Code sessions to another AI app, such as Codex, over MCP. Sessions stay on your Mac, secrets are redacted, and nothing goes out until you read the exact text and approve it.</p>
+        <p class="check">In CI the tests run with no network and compare every sent byte with what was approved.</p>
+        <p class="go"><a href="/carryover/">How it works</a> <a href="https://github.com/SriHarshith1/carryover">Code</a></p>
+      </li>
+      <li class="card">
+        <h3 class="card-name"><a href="/Agent-Memory-Benchmark/">Agent Memory Benchmark</a></h3>
+        <p class="stack">Python</p>
+        <p>Compares mem0 and Graphiti with no-memory and full-history baselines on synthetic multi-session conversations.</p>
+        <p class="check">Every answer is scored against an exact answer key.</p>
+        <p class="go"><a href="/Agent-Memory-Benchmark/">Results</a> <a href="https://github.com/SriHarshith1/Agent-Memory-Benchmark">Code</a></p>
+      </li>
+      <li class="card">
+        <h3 class="card-name"><a href="/metashift/">Metashift</a></h3>
+        <p class="stack">Python · Ollama · React · Vite</p>
+        <p>Turns League of Legends patch notes into a meta shift report: every buff and nerf, its likely impact, and the ripple effects on other champions.</p>
+        <p class="check">Extraction is scored against hand labels: precision and recall 0.95.</p>
+        <p class="go"><a href="/metashift/">Open the report</a> <a href="https://github.com/SriHarshith1/metashift">Code</a></p>
+      </li>
+      <li class="card">
+        <h3 class="card-name"><a href="https://github.com/SriHarshith1/Multimodal-RAG">Multimodal RAG</a></h3>
+        <p class="stack">LangChain · Ollama · ChromaDB · Qwen2.5-VL</p>
+        <p>A local question-answering system over PDFs that contain text, images and tables.</p>
+        <p class="go"><a href="https://github.com/SriHarshith1/Multimodal-RAG">Code</a></p>
+      </li>
+      <li class="card at-work on-olive">
+        <h3 class="card-name">At work</h3>
+        <p class="stack">Optum</p>
+        <p>I build evals for AI agents with DeepEval and G-Eval, and the services around them with LangGraph and FastAPI.</p>
+        <p>Tappy is where I try the same idea from the other side: an agent that has to pass its own eval before it says “done”.</p>
+      </li>
+    </ul>
+  </div>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer on-olive">
   <div class="frame">
     <span class="who">Sri Harshith Gumparthi</span>
-    <a href="https://github.com/SriHarshith1">GitHub</a>
-    <a href="https://www.linkedin.com/in/harshith-gumparthi/">LinkedIn</a>
+    <a class="pill" href="https://github.com/SriHarshith1">GitHub</a>
+    <a class="pill" href="https://www.linkedin.com/in/harshith-gumparthi/">LinkedIn</a>
   </div>
 </footer>
 </body>
