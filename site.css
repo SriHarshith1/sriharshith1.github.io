@@ -355,3 +355,4 @@ td:first-child { font-weight: 700; white-space: nowrap; }
  .mast nav a{font-size:13px}
  .mast nav{gap:10px}
 }
+@media(min-width:761px) and (max-width:980px){.player{width:42vw}}

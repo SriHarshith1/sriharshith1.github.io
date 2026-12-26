@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tappy: a phone agent that checks its own work</title>
-<meta name="description" content="Tappy controls your iPhone and Mac with your voice. A small model picks one step at a time from a short menu, every step is checked, and risky actions wait for your yes.">
-<meta property="og:title" content="Tappy: a phone agent that checks its own work">
-<meta property="og:description" content="A small model picks one step at a time from a short menu, every step is checked on screen, and risky actions wait for your yes.">
+<title>Tappy: a voice agent that checks its own work</title>
+<meta name="description" content="A Swift voice agent for Mac with an iPhone prototype. Tappy checks the screen after each action and asks for approval before sensitive steps.">
+<meta property="og:title" content="Tappy: a voice agent that checks its own work">
+<meta property="og:description" content="Tappy checks the screen after each action and asks for approval before sensitive steps.">
 <meta property="og:image" content="https://sriharshith1.github.io/tappy/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="../site.css">
@@ -21,9 +21,9 @@
       <div class="hero-icon rounded"><img src="icon.png" alt="Tappy logo: a pixel-art cursor with sound waves" width="108" height="108"></div>
       <div>
         <h1>Tappy</h1>
-        <p class="lede">A phone agent that checks its own work. Say what you want, and Tappy taps through your apps one checked step at a time, then stops to ask before anything risky.</p>
+        <p class="lede">Tappy is a voice agent for Mac. It reads the screen, chooses an action, and checks the result before moving on.</p>
         <a class="btn" href="https://github.com/SriHarshith1/tappy">View the code on GitHub</a>
-        <p class="stack">Written in Swift for iPhone and Mac. The models run on your own devices.</p>
+        <p class="stack">Built in Swift with local models. The iPhone prototype still needs testing on a physical device.</p>
       </div>
     </div>
   </div>
@@ -33,13 +33,13 @@
 
   <section class="measure">
     <h2>The problem</h2>
-    <p>Phone agents usually fail quietly. They get stuck behind a pop-up, make taps that do nothing, say “done” when the task isn’t, or press Pay without asking. Tappy is designed around those failure points, not just the happy path.</p>
-    <p>Say <i>“Hey Siri, ask Tappy”</i>, then <i>“play Telugu songs on Spotify”</i>. Tappy reads what’s on the screen, a small decision model picks the next tap, and Tappy makes it and checks the result, step by step, until the song plays.</p>
+    <p>An agent can tap Play and still leave you in silence. A pop-up might have intercepted the tap, or the app might still be loading. How can the agent tell?</p>
+    <p>Take the request <i>“Play Telugu songs on Spotify.”</i> Tappy needs to find a playlist and check for evidence of playback. Finding the right search result is only the first step.</p>
   </section>
 
   <section>
     <h2 class="measure">The model only picks from a short menu</h2>
-    <p class="measure">On every step, code turns the screen into a short numbered list of possible actions, and the model answers one small question: which one? It never writes free text or screen coordinates. Code maps its answer back to a real element, and any text to type is cut from your own words. If nothing on the menu fits, the model can say so instead of guessing.</p>
+    <p class="measure">Tappy turns visible controls into a numbered menu. Kev, the decision model, selects an action or indicates that none fits. Tappy maps that choice to a screen element and takes any text it needs to type from the original request.</p>
     <div class="menu rounded" role="figure" aria-label="Example of a decision menu, with the model's pick highlighted">
 <div class="q"># request: play Telugu songs on Spotify</div>
 <div>e3_tap: Tap the field "What do you want to listen to?"</div>
@@ -48,7 +48,7 @@
 <div>back: Go back</div>
 <div>none_here: None of these fits</div>
     </div>
-    <p class="measure">Small models choose far better from short menus, so every step stays narrow, cheap and easy to check.</p>
+    <p class="measure">In this example, Kev can choose a playlist without guessing where it sits on the screen.</p>
   </section>
 
   <section>
@@ -288,14 +288,14 @@
   </section>
 
   <section>
-    <h2>What makes it reliable</h2>
+    <h2>How Tappy handles mistakes</h2>
     <div class="reliable">
-      <div><h3>Done means verified</h3><p>Success comes from re-reading the screen, not from the agent’s own claim.</p></div>
-      <div><h3>Failure has a fixed path</h3><p>A recovery ladder, a retry cap and an honest exit when it can’t finish.</p></div>
+      <div><h3>Checking the result</h3><p>Tappy reads the screen again to check whether the requested change happened.</p></div>
+      <div><h3>Recovering from failed steps</h3><p>Tappy can dismiss a pop-up, scroll, go back, or reopen the app. It stops after three attempts.</p></div>
       <div><h3>You approve risky actions</h3><p>Paying, booking, sending and deleting wait for your “Tappy yes”, both for the plan and at the step itself.</p></div>
-      <div><h3>It gets faster over time</h3><p>Tasks that pass become recipes with slots (<code>play {s0} on spotify</code>) and replay without the model.</p></div>
+      <div><h3>Reusing successful steps</h3><p>Tasks that pass become recipes with slots (<code>play {s0} on spotify</code>) and replay without the model.</p></div>
     </div>
-    <p class="note">This is the same discipline I work with every day building evals for AI agents. Tappy puts the eval inside the agent, so “done” has to be proven, not claimed.</p>
+    <p class="note">At Optum, I build tools to evaluate AI agents. In Tappy, I’m exploring how an agent can use those checks while it works.</p>
   </section>
 
   <section>
@@ -314,8 +314,8 @@
   </section>
 
   <section>
-    <h2>Where it’s at</h2>
-    <p class="measure">106 tests pass against fake screens and models. The iPhone targets type-check but haven’t run on a phone yet. The plan is Mac first, then the iOS Simulator, then a real iPhone.</p>
+    <h2>Project status</h2>
+    <p class="measure">Tappy passes 106 tests using simulated screens and models. The iPhone code passes type checking. I still need to test it in the iOS Simulator and on a physical iPhone.</p>
     <div class="status">
       <div>
         <h3>Working now</h3>

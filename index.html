@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sri Harshith Gumparthi, AI engineer</title>
-<meta name="description" content="AI engineer in Bengaluru. I build evals for AI agents, and agents that have to prove they finished the job.">
+<meta name="description" content="AI engineer in Bengaluru. I build AI agents that check their own work and tools to evaluate them.">
 <meta property="og:title" content="Sri Harshith Gumparthi, AI engineer">
-<meta property="og:description" content="I build evals for AI agents, and agents that have to prove they finished the job.">
+<meta property="og:description" content="I build AI agents that check their own work and tools to evaluate them.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#050818">
 <link rel="stylesheet" href="site.css">
@@ -25,10 +25,10 @@
 <div class="frame">
 
 <h1>Hey, I’m <span>Harshith.</span></h1>
-<p class="intro">I’m an AI engineer in Bengaluru. I build agents that check their own work.</p><p class="intro">Off the clock, I play League of Legends, Apex Legends, Marvel Rivals, and Hollow Knight. I’m also into anime and lo-fi music.</p>
+<p class="intro">I’m an AI engineer in Bengaluru. I build agents that check their own work.</p><p class="intro">Outside work, I play League of Legends, Apex Legends, Marvel Rivals, or Hollow Knight. I’m also into anime and music.</p>
 <div class="actions"><a class="btn" href="#projects">View projects <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
 <a href="https://github.com/SriHarshith1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M9 21v-3c-4 1-4-2-6-2m12 5v-3c0-1-.3-1.6-1-2 4-.5 7-2 7-6 0-1.5-.5-2.6-1.5-3.6.3-1 .4-2.4-.1-3.4-1.4 0-3 .8-4 1.5a13 13 0 0 0-6.8 0C7 3.5 6 3 4.6 3c-.5 1-.4 2.4-.1 3.4C3.5 7.4 3 8.5 3 10c0 4 3 5.5 7 6-.7.4-1 1-1 2"/></svg> GitHub</a></div>
-<iframe class="player" title="Take Me Out by Franz Ferdinand on Spotify" src="https://open.spotify.com/embed/track/4YWQy3UEKgFCOGIF0Sg72B?theme=0" width="370" height="80" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<iframe class="player" title="Take Me Out by Franz Ferdinand on Apple Music" src="https://embed.music.apple.com/in/album/take-me-out/1698970667?i=1698970670&amp;theme=dark" width="390" height="175" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p class="location"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Bengaluru <time></time></p>
 </div></section>
 
@@ -48,7 +48,7 @@
     <div>
       <h3>Rammina Dev &amp; Design</h3>
       <p class="job">Freelance Data Analyst · Remote</p>
-      <p>I built and tested Python and SQL pipelines that checked data for accuracy and consistency as it moved between systems.</p>
+      <p>I built and tested Python and SQL pipelines to catch inaccurate or inconsistent data.</p>
     </div>
   </li>
   <li>
@@ -72,41 +72,41 @@
 <section class="frame section" id="projects">
 <h2>Projects</h2>
 <div class="projects"><article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M2 12h2m3-5v10m5-14v18m5-15v12m4-8v4"/></svg><h3><a href="tappy/index.html">Tappy</a></h3>
-<p class="stack">iPhone · Mac</p>
-<p>A voice agent for iPhone and Mac. A small model picks one step at a time from a short menu.</p>
-<p class="check">Tappy checks each step on screen and asks before taking risky actions.</p>
+<p class="stack">Swift · macOS · iOS prototype</p>
+<p>A voice-controlled Mac app that checks the screen after each action. The iPhone version is still in development.</p>
+<p class="check">Tappy asks for confirmation before it sends a message, makes a payment, or deletes anything.</p>
 <p class="go"><a href="tappy/index.html">How it works</a><a href="https://github.com/SriHarshith1/tappy">Code</a></p></article>
 <article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><h3 ><a href="pinwright/index.html">Pinwright</a></h3>
-        <p class="stack">Node · Claude Agent SDK</p>
-        <p>Describe a microcontroller device in one sentence and get a KiCad PCB, Arduino firmware and an interactive pin-level simulator. A model only writes the spec. Code makes every electrical decision.</p>
-        <p class="check">Evals check that the netlist, firmware and simulator agree.</p>
+        <p class="stack">Node.js · Claude Agent SDK</p>
+        <p>Describe a device and Pinwright generates a KiCad board layout, Arduino firmware, and an interactive simulator.</p>
+        <p class="check">Automated tests compare the board connections with the firmware and simulator.</p>
         <p class="go"><a href="pinwright/index.html">How it works</a> <a href="pinwright/demo/index.html">Demo</a> <a href="https://github.com/SriHarshith1/pinwright">Code</a></p></article>
 <article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3 ><a href="carryover/index.html">Carryover</a></h3>
         <p class="stack">Rust · Python</p>
-        <p>Takes the context from your Claude Code sessions to another AI app, such as Codex, over MCP. Sessions stay on your Mac, secrets are redacted, and nothing goes out until you read the exact text and approve it.</p>
-        <p class="check">In CI the tests run with no network and compare every sent byte with what was approved.</p>
+        <p>Share selected parts of your Claude Code sessions with tools like Codex over MCP. You review the text before sharing it.</p>
+        <p class="check">Offline tests compare the approved text with what the receiving app gets, byte for byte.</p>
         <p class="go"><a href="carryover/index.html">How it works</a> <a href="https://github.com/SriHarshith1/carryover">Code</a></p></article>
 <article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M3 6Q12 0 21 6V18Q12 24 3 18ZM3 6Q12 12 21 6M3 12Q12 18 21 12"/></svg><h3 ><a href="https://sriharshith1.github.io/Agent-Memory-Benchmark/">Agent Memory Benchmark</a></h3>
         <p class="stack">Python</p>
-        <p>Compares mem0 and Graphiti with no-memory and full-history baselines on synthetic multi-session conversations.</p>
-        <p class="check">Every answer is scored against an exact answer key.</p>
+        <p>I tested how well agents remember details across conversations using Mem0, Zep (Graphiti), the full chat history, or no memory.</p>
+        <p class="check">The benchmark checks each answer against a reference and flags outdated information.</p>
         <p class="go"><a href="https://sriharshith1.github.io/Agent-Memory-Benchmark/">Results</a> <a href="https://github.com/SriHarshith1/Agent-Memory-Benchmark">Code</a></p></article>
 <article id="metashift"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M2 19l7-8 4 4 8-10M14 5h7v7"/></svg><h3 ><a href="https://sriharshith1.github.io/metashift/">Metashift</a></h3>
         <p class="stack">Python · Ollama · React · Vite</p>
-        <p>Turns League of Legends patch notes into a meta shift report: every buff and nerf, its likely impact, and the ripple effects on other champions.</p>
-        <p class="check">Extraction is scored against hand labels, with 0.95 precision and recall.</p>
+        <p>Metashift breaks down League of Legends patch notes and shows how changes to one champion could affect others.</p>
+        <p class="check">On a manually labeled dataset, the change detector scored 95% for both precision and recall.</p>
         <p class="go"><a href="https://sriharshith1.github.io/metashift/">Open the report</a> <a href="https://github.com/SriHarshith1/metashift">Code</a></p></article>
 <article><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="M4 2h11l5 5v15H4zM14 2v6h6M8 12h8m-8 5h5"/></svg><h3 ><a href="https://github.com/SriHarshith1/Multimodal-RAG">Multimodal RAG</a></h3>
         <p class="stack">LangChain · Ollama · ChromaDB · Qwen2.5-VL</p>
-        <p>A local question-answering system over PDFs that contain text, images and tables.</p>
+        <p>Ask questions about a PDF’s text, tables, and images. The entire search runs locally.</p>
         <p class="go"><a href="https://github.com/SriHarshith1/Multimodal-RAG">Code</a></p></article>
 </div>
 </section>
 <section class="frame section" id="about">
 <h2>About</h2>
 <p class="measure">I’m Sri Harshith Gumparthi. I studied electrical engineering at NIT Karnataka, Surathkal.</p>
-<p class="measure">In my own projects I explore how agents can check their work. <a href="tappy/index.html">Tappy</a> has to pass its own evaluation before it says “done”.</p>
-<p class="measure">League made it into my projects, too. I built <a href="#metashift">Metashift</a> to see how a patch affects different champions.</p>
+<p class="measure">I’m interested in how software knows a task is finished. If I ask <a href="tappy/index.html">Tappy</a> to play a song, how can it tell whether the music actually started?</p>
+<p class="measure">I built <a href="#metashift">Metashift</a> to see what each League patch changes for the champions I play.</p>
 </section>
 </main>
 <footer class="site-footer"><div class="frame"><a class="who" href="#home">Sri Harshith Gumparthi ↑</a><a href="https://github.com/SriHarshith1">GitHub ↗</a><a href="https://www.linkedin.com/in/harshith-gumparthi/">LinkedIn ↗</a></div></footer>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinwright: describe a device, get a board you can press</title>
-<meta name="description" content="Pinwright turns one sentence about a microcontroller product into board variants with a KiCad PCB, firmware, a Wokwi file and a pin-level simulator. A model only writes the spec. Code makes every electrical decision.">
-<meta property="og:title" content="Pinwright: describe a device, get a board you can press">
-<meta property="og:description" content="One sentence in. KiCad PCB, Arduino firmware and a pressable simulator out. A model writes the spec, code makes every electrical decision.">
+<title>Pinwright: design and simulate a microcontroller board</title>
+<meta name="description" content="Pinwright turns a device description into a KiCad board layout, firmware, a Wokwi diagram, and a pin-level simulation.">
+<meta property="og:title" content="Pinwright: design and simulate a microcontroller board">
+<meta property="og:description" content="Turn a device description into a KiCad layout, Arduino firmware, and a working simulation.">
 <meta property="og:image" content="https://sriharshith1.github.io/pinwright/demo.jpg">
 <link rel="stylesheet" href="../site.css">
 <style>
@@ -24,8 +24,8 @@
     <div class="hero-body" style="grid-template-columns: 1fr;">
       <div>
         <h1>Pinwright</h1>
-        <p class="lede">Describe a device in one sentence. Pinwright asks what is missing, then gives you circuit boards you can press before you buy a single part.</p>
-        <a class="btn" href="../pinwright/demo/index.html">Press the demo board</a>
+        <p class="lede">Describe the device you want to build. Pinwright asks follow-up questions, generates a board layout and firmware, and lets you try the design in a simulator.</p>
+        <a class="btn" href="../pinwright/demo/index.html">Try the controller demo</a>
         <a class="btn" href="https://github.com/SriHarshith1/pinwright">View the code on GitHub</a>
         <p class="stack">Written in JavaScript on Node. Works with Claude, OpenAI, Gemini, OpenRouter or a local Ollama model.</p>
       </div>
@@ -37,14 +37,14 @@
 
   <section class="measure">
     <h2>The problem</h2>
-    <p>Ask a chatbot to design a circuit and it will happily wire a sensor to a pin the chip does not have. The text sounds right and the board is wrong. Nothing checks it.</p>
-    <p>Pinwright splits the job. A model only talks with you and fills in a spec: which parts, how many, what power. Plain code then picks the chip, maps every pin, builds the netlist, writes the files and checks the result. Type <i>“a plant monitor that waters itself”</i> and you get an ESP32-C3 board for $9.12 with every pin mapped and every check passing.</p>
-    <video class="demo-video" controls preload="none" poster="demo.jpg" src="demo.mp4" aria-label="21-second demo: a plant monitor described in one sentence becomes a board you can press"></video>
+    <p>A circuit can look plausible even when a sensor connects to a pin that doesn’t exist. I wanted a way to catch mistakes like that before ordering parts.</p>
+    <p>A language model gathers requirements. A JavaScript solver then chooses a chip, assigns pins, and checks the connections. In the demo, a request for a self-watering plant monitor produced an ESP32-C3 design with an estimated parts cost of $9.12.</p>
+    <video class="demo-video" controls preload="none" poster="demo.jpg" src="demo.mp4" aria-label="21-second demo: generating and simulating a plant monitor"></video>
   </section>
 
   <section>
     <figure class="flow-figure">
-      <figcaption>How a request flows</figcaption>
+      <figcaption>From description to design</figcaption>
       <ul class="legend" aria-label="Colour key">
         <li><span class="sw model"></span>A model answers</li>
         <li><span class="sw code"></span>Code does it</li>
@@ -244,11 +244,11 @@
       <div><h3>The checker is tested too</h3><p>Mutation tests plant bugs (a swapped wire, a reversed diode, a duplicate key) and the eval must catch every one.</p></div>
       <div><h3>The chat is scored</h3><p>In 20 eval cases a second model plays the person. The spec is scored field by field. Sonnet gets 14 of 20 specs exact, and the offline parser gets 2 of 20.</p></div>
     </div>
-    <p class="note">The first board eval run found a real bug: the simulator showed analog multiplexer signal pins as select pins. I fixed it. The latest run checked 3,109 boards with 0 findings.</p>
+    <p class="note">The first test run caught a bug in the simulator. It displayed analog multiplexer signal pins as select pins. I fixed the mapping and added a regression test.</p>
   </section>
 
   <section>
-    <h2>What the board eval checks</h2>
+    <h2>Testing the board design</h2>
     <p>The board eval is a deterministic test harness, with no model in it. It generates specs, runs each one through the solver and checks every design variant that comes out. A <em>finding</em> is one failed check. A board is clean when it has 0 findings.</p>
     <p><strong>An example spec:</strong> a USB keyboard with 12 buttons, 2 potentiometers and an OLED display. The solver gives two variants: an RP2040 board (Best fit and Budget) and an ESP32-S3 board (Wireless). Each variant has 18 parts and 18 nets, and the eval checks both.</p>
     <table class="eval-checks">
@@ -268,7 +268,7 @@
   </section>
 
   <section>
-    <h2>What the chat eval checks</h2>
+    <h2>Testing the chat agent</h2>
     <p>The chat eval tests the agent, the one part that uses a model. Each <em>test case</em> has three things: the opening line a person types, a hidden <em>persona</em> (the facts that person knows), and the <em>expected spec</em>. A second model plays the person, the <em>simulated user</em>. It answers only what the agent asks, and it taps an answer chip when one fits.</p>
     <p>When the agent returns a spec, the eval scores it field by field: each part count, extra parts, power, wireless, USB HID, SOCD and parts the catalog cannot build. The <em>field score</em> is the share of fields that are correct. A case <em>passes</em> only when every field is correct. Then the solver must make a board from the spec. The offline parser is the <em>baseline</em>: it reads only the opening line and asks nothing.</p>
 
@@ -313,7 +313,7 @@
         <tr><td>Seconds per case</td><td>20.6</td><td>34.8</td><td>–</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Claude Haiku 5.5 plays the person in both runs. Both models missed the same 4 cases: the 3-pot plant monitor, the SOCD rule on a hitbox (they chose neutral, the case wants last-input-wins), the knob on the desk lamp, and the parts of a vague door beeper. In 3 cases (the LED desk lamp, the servo camera mount and the parking sensor), the solver also gave a current warning: the worst-case draw is more than USB gives. That warning is correct, and the page shows it to the person.</p>
+    <p class="note">Claude Haiku 5.5 plays the person in both runs. The models had four misses in common: the 3-pot plant monitor, the SOCD rule on a hitbox (they chose neutral, the case wants last-input-wins), the knob on the desk lamp, and the parts of a vague door beeper. In 3 cases (the LED desk lamp, the servo camera mount and the parking sensor), the solver also gave a current warning: the worst-case draw is more than USB gives. That warning is correct, and the page shows it to the person.</p>
   </section>
 
   <section>
@@ -332,7 +332,7 @@
   </section>
 
   <section>
-    <h2>Where it’s at</h2>
+    <h2>Project status</h2>
     <p class="measure">164 tests pass. The chat works end to end with Claude. The code is on <a href="https://github.com/SriHarshith1/pinwright">GitHub</a>.</p>
     <div class="status">
       <div>

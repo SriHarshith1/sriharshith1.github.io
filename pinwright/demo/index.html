@@ -79,8 +79,8 @@ footer{color:var(--ink2);font-size:14px}
 <body>
 <a class="back" href="../index.html">← Pinwright overview</a>
 <section class="band hero"><div class="wrap">
-  <h1>Describe a device. Get a board you can press.</h1>
-  <p class="lede">Pinwright is a circuit board agent. You describe any microcontroller product in a chat. It asks what it needs to know, then code picks the chip, maps every pin, places the parts and writes the KiCad file and the firmware.</p>
+  <h1>Try a virtual game controller</h1>
+  <p class="lede">Pinwright generated this controller from the request below. Press a button to see which pin goes low and what the computer receives over USB.</p>
   <div class="prompt"><b>You:</b> <span id="prompt"></span></div>
   <div class="fig" id="fig"><svg id="board" role="img" aria-label="The generated leverless controller board. Press the keys."></svg></div>
   <div class="readout" aria-live="polite">
@@ -88,16 +88,16 @@ footer{color:var(--ink2);font-size:14px}
     <div><span>MCU pins pulled LOW</span><output id="pins">none</output></div>
     <div><span>USB HID report</span><output id="hid"></output></div>
   </div>
-  <p class="hint">Click or tap a key, or use your keyboard: A S D W are the directions. Hold A and D together: SOCD cleaning sends neither, as a tournament controller must.</p>
+  <p class="hint">Click or tap the buttons, or use W, A, S, and D to move. Hold A and D together to see how this controller cancels opposite directions.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>From one sentence to a board in four steps</h2>
   <div class="steps">
-    <div><h3>Chat</h3><p>A Claude agent asks one question at a time, with answer chips, until it knows every part. No fixed question count. "Design it now" ends it.</p></div>
+    <div><h3>Chat</h3><p>A Claude agent asks one question at a time, with answer chips, until it knows every part. Choose “Design it now” to finish early.</p></div>
     <div><h3>Spec</h3><p>The agent fills a typed spec: parts and counts, power, wireless, USB HID, SOCD. It never picks pins or chips.</p></div>
     <div><h3>Solver</h3><p>Code assigns buses, ADC, PWM and GPIO, adds a key matrix, mux, pull-ups, dividers and level shifters, and runs electrical checks.</p></div>
-    <div><h3>Files</h3><p>For each chip variant: a placed KiCad 8 PCB, a netlist, an Arduino sketch, a Wokwi diagram and the simulator above.</p></div>
+    <div><h3>Files</h3><p>Each chip variant comes with a KiCad 8 board layout, a netlist, an Arduino sketch, a Wokwi diagram and the simulator above.</p></div>
   </div>
   <div class="chat" aria-label="A real chat from the eval run">
     <div class="msg u">I want a leverless controller with macro buttons</div>
@@ -112,7 +112,7 @@ footer{color:var(--ink2);font-size:14px}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Every request gets chip variants</h2>
+  <h2>Compare chip options</h2>
   <div class="scroll"><table>
     <thead><tr><th>Variant</th><th>Module</th><th class="n">Parts cost</th><th class="n">Spare pins</th><th class="n">Checks passed</th></tr></thead>
     <tbody id="variants"></tbody>
@@ -123,19 +123,19 @@ footer{color:var(--ink2);font-size:14px}
 <section class="band"><div class="wrap two">
   <div>
     <h2>Firmware from the pin map</h2>
-    <p>The sketch comes from templates, not from the model, so every pin matches the copper. It reads the keys, cleans SOCD and sends USB keyboard reports.</p>
+    <p>Pinwright generates the firmware from the same pin map as the board layout. The sketch reads the keys, resolves conflicting directions, and sends USB keyboard reports.</p>
     <ul class="plain"><li>Key matrix with diodes when the keys outnumber the pins</li><li>Analog mux for many Hall-effect keys</li><li>Libraries named for each sensor and display</li></ul>
   </div>
   <div><button class="copy" id="copy" type="button">Copy</button><pre id="fw"></pre></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Evals check the agent and the board</h2>
+  <h2>Testing the agent and the board</h2>
   <div class="figs">
     <div><b>3,109</b><span>boards checked from 2,030 specs, no LLM</span></div>
-    <div><b>0</b><span>findings (failed checks) on any board</span></div>
-    <div><b>5 of 5</b><span>mutation tests caught (planted bugs)</span></div>
-    <div><b>14 of 20</b><span>chat specs exact (Sonnet 5.5)</span></div>
+    <div><b>0</b><span>failed board checks</span></div>
+    <div><b>5 of 5</b><span>planted bugs detected</span></div>
+    <div><b>14 of 20</b><span>specifications matched exactly (Sonnet 5.5)</span></div>
   </div>
   <div class="two" style="margin-top:24px">
     <div>

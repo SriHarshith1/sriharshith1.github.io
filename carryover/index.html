@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carryover: take your AI sessions to another app, one approval at a time</title>
+<title>Carryover: share selected Claude Code context with other tools</title>
 <meta name="description" content="Carryover keeps your Claude Code sessions on your own Mac and lets another AI app, such as Codex, use up to 3 of them, but only after you read and approve the exact text that goes out.">
-<meta property="og:title" content="Carryover: take your AI sessions to another app, one approval at a time">
+<meta property="og:title" content="Carryover: share selected Claude Code context with other tools">
 <meta property="og:description" content="Local-only session and memory portability for AI coding tools. Nothing leaves your Mac until you approve it.">
 <link rel="stylesheet" href="../site.css">
 <style>
@@ -22,9 +22,9 @@
     <div class="hero-body" style="grid-template-columns: 1fr;">
       <div>
         <h1>Carryover</h1>
-        <p class="lede">Take the context from your Claude Code sessions to another AI app, such as Codex. Everything stays on your Mac, and nothing goes out until you read it and say yes.</p>
+        <p class="lede">Give Codex or another AI tool the context it needs from Claude Code. Your session archive stays on your Mac. You decide which excerpts to share.</p>
         <a class="btn" href="https://github.com/SriHarshith1/carryover">View the code on GitHub</a>
-        <p class="stack">One Rust binary: a command line tool, an MCP server and a local web page. Evals in Python.</p>
+        <p class="stack">A single Rust binary includes the command-line tool, MCP server, and local review page. The evaluation suite runs in Python.</p>
       </div>
     </div>
   </div>
@@ -34,8 +34,8 @@
 
   <section class="measure">
     <h2>The problem</h2>
-    <p>Months of work with one AI app leave a lot of context in it: decisions, fixes, the reasons behind them. When you try another app, that context stays behind. You start again from zero.</p>
-    <p>The usual fix is to export your chats and upload them to the new vendor. That sends everything, including secrets you pasted and work you never meant to share. Carryover does the opposite. It keeps a copy of your sessions on your own Mac. When another app asks for context, you choose up to 3 sessions, read the exact text, and approve it. Only that text leaves, and every line of it says which session it came from.</p>
+    <p>Switching coding tools can mean explaining the same bug twice. The fix is in an old chat, along with the reason you chose it.</p>
+    <p>Carryover indexes sessions locally and redacts common secrets. Select up to three sessions, review the exact text, and approve what the other tool receives. Each line points back to its source session and turn.</p>
   </section>
 
   <section>
@@ -99,7 +99,7 @@
         <li><b>Copy.</b> When a Claude Code session ends, its Stop hook runs Carryover. Carryover reads the transcript, keeps the main thread, drops tool noise and redacts secrets such as API keys.</li>
         <li><b>Store.</b> The clean session goes to a local store in your home folder: a SQLite index and one JSONL file per session, in an open format with a JSON schema.</li>
         <li><b>Facts (optional).</b> A local Ollama model can pull short facts out of each session. Ollama cloud models are refused, so session text never goes to a remote model.</li>
-        <li><b>Ask.</b> Another app, such as Codex, calls the <code>request_context</code> tool over MCP. It gets a request id, not content.</li>
+        <li><b>Ask.</b> Another app, such as Codex, calls the <code>request_context</code> tool over MCP. It receives a request ID. The session text stays private until approval.</li>
         <li><b>Approve.</b> You open the local page, see the suggested sessions, pick up to 3 and read the exact pack. Nothing is sent before you approve.</li>
         <li><b>Send.</b> The app calls <code>get_approved</code> and gets only the approved pack. The audit log keeps a hash of what you approved and a hash of what was sent, and the two must match.</li>
       </ol>
@@ -107,18 +107,18 @@
   </section>
 
   <section>
-    <h2>Why you can trust it</h2>
+    <h2>How approval works</h2>
     <div class="reliable">
-      <div><h3>Nothing leaves without a yes</h3><p>An app can only ask. You see the exact text before it goes out, and a request can take at most 3 sessions.</p></div>
+      <div><h3>You review the text</h3><p>An app can only ask. You see the exact text before it goes out, and a request can take at most 3 sessions.</p></div>
       <div><h3>The tests run with no network</h3><p>In CI, the whole test suite runs in a Linux network namespace with no network. Each MCP test compares what left with what was approved. One extra byte fails the test.</p></div>
-      <div><h3>The local page is locked down</h3><p>The approval page runs on a random <code>&lt;label&gt;.localhost</code> host per run, with a one-time token, and it checks the Host and Origin headers. Other web pages cannot use it to approve a request.</p></div>
+      <div><h3>Approval runs locally</h3><p>The approval page runs on a random <code>&lt;label&gt;.localhost</code> host per run, with a one-time token. It checks the Host and Origin headers. These checks help block requests from unrelated pages.</p></div>
       <div><h3>Every line has a source</h3><p>Each line of a pack starts with a <code>[session/turn]</code> tag, so an answer from the other app can point back to the session it came from.</p></div>
     </div>
-    <p class="note">The first live test with Codex found a real bug: a real browser sends <code>Origin: null</code> on the approve button, and the page refused it with a 403. The tests had not caught it. It is fixed, and the next live run passed: the sent hash matched the approved hash.</p>
+    <p class="note">A live test with Codex exposed a bug the automated tests missed. The browser sent <code>Origin: null</code> during approval, triggering a 403 response. After the fix, the hash of the delivered text matched the approved hash.</p>
   </section>
 
   <section>
-    <h2>The evals</h2>
+    <h2>Testing context retrieval</h2>
     <p class="measure">The eval harness asks questions that need context from older sessions. It runs each app against a synthetic set of 15 sessions and 13 questions. The approval step is automatic only in a special eval build, and that build refuses to run the real hook or page. One synthetic session holds a fake API key as a canary.</p>
     <table>
       <thead><tr><th scope="col">Metric</th><th scope="col">What it checks</th></tr></thead>
@@ -128,7 +128,7 @@
         <tr><td>Leaks</td><td>No line from a session that was not approved, and never the canary key</td></tr>
       </tbody>
     </table>
-    <p class="note">So far the harness has run only with an echo adapter, a baseline that returns the pack as the answer: 100% answers, 100% citations, 0 leaks. That proves the harness, not a model. Runs against Codex, Claude and a local Ollama model are next.</p>
+    <p class="note">The first run used an echo adapter that returned the approved text verbatim. It passed the answer and citation checks with no leaks. This validates the test setup. Model performance is still unmeasured.</p>
   </section>
 
   <section>
@@ -148,8 +148,8 @@
   </section>
 
   <section>
-    <h2>Where it’s at</h2>
-    <p class="measure">288 tests pass, and CI is green. A test on my own 54 Claude Code sessions parses all of them with no partial sessions. The code is on <a href="https://github.com/SriHarshith1/carryover">GitHub</a>.</p>
+    <h2>Project status</h2>
+    <p class="measure">All 288 tests passed in CI. Carryover also parsed all 54 of my Claude Code sessions without truncating any of them. <a href="https://github.com/SriHarshith1/carryover">View the code on GitHub</a>.</p>
     <div class="status">
       <div>
         <h3>Working now</h3>
